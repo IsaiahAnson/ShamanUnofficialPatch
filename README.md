@@ -1,10 +1,10 @@
 # Shaman Unofficial Patch
 
 > **Unofficial.** Not made by, or affiliated with, Mantibro or the StormRiders team. All credit for Shaman goes to them.
->
-> **AI-assisted.** The code was written with Claude (Anthropic) under my direction. I test each version in game before releasing it.
 
 Lets the deprecated [Shaman](https://thunderstore.io/c/riskofrain2/p/StormRiders/Shaman/) mod (1.2.0) load again on Risk of Rain 2 1.5.x (Hallowed Concepts and later).
+
+**Status (2026-12-01):** not working on game 1.5.1 yet. Both changes below apply, but Shaman's own startup stops earlier, at an item display the game changed, so Shaman isn't selectable ([#1](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/1)). Test results are in [TESTING.md](TESTING.md).
 
 You still need Shaman itself. This package depends on it and contains none of its code or files.
 
@@ -15,7 +15,7 @@ Two things, both in memory while the game loads:
 | | On game 1.5.x | What this patch does |
 |---|---|---|
 | 1 | The game added its own `AcolyteBody`. Shaman's summon body has the same name, so loading stalls at 99%. | Registers Shaman's summon body as `ShamanAcolyteBody` instead. |
-| 2 | `CharacterModel.invisibilityCount` became a property. Shaman's model setup still writes the old field, throws `MissingFieldException`, and its bodies never load. | Rebuilds that one Shaman method in memory, from your installed copy, so it sets the value through the new property. |
+| 2 | `CharacterModel.invisibilityCount` became a property. Shaman's model setup still writes the old field. Without SeekersPatcher that write can't resolve (`MissingFieldException`); SeekersPatcher adds a stand-in field, so the write goes there, and whether the game ever reads it isn't checked. | Rebuilds that one Shaman method in memory, from your installed copy, so it sets the value through the new property. |
 
 That's all: no balance, skill or visual changes.
 
@@ -55,6 +55,7 @@ Shaman has no license, so I asked Mantibro before publishing ([#21](https://gith
 ## Credits
 
 - Mantibro and the StormRiders team, for Shaman.
+- This patch's code was written with AI assistance (Claude, by Anthropic).
 
 ## License
 
