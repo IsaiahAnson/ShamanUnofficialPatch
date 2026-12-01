@@ -1,0 +1,10 @@
+{
+  "name": "Shaman_Unofficial_Patch",
+  "version_number": "0.1.0",
+  "website_url": "",
+  "description": "Unofficial, AI-assisted patch that lets the deprecated Shaman mod load on Risk of Rain 2 1.5.x. Needs Shaman installed; contains none of its files. Not made by the Shaman team.",
+  "dependencies": [
+    "bbepis-BepInExPack-5.4.2122",
+    "StormRiders-Shaman-1.2.0"
+  ]
+}

@@ -1,0 +1,38 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- BepInEx 5 preloader patcher for Risk of Rain 2. Build: dotnet build -c Release -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>ShamanUnofficialPatch</AssemblyName>
+    <RootNamespace>ShamanUnofficialPatch</RootNamespace>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <Version>0.1.0</Version>
+    <Description>Unofficial patch that lets the Shaman mod (StormRiders) load on Risk of Rain 2 1.5.x. Contains none of Shaman's code or files.</Description>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- Keep local folder paths out of the DLL and PDB. -->
+    <Deterministic>true</Deterministic>
+    <PathMap>$(MSBuildProjectDirectory)=.</PathMap>
+    <!-- BepInEx.dll is marked x86; this patcher is AnyCPU on purpose, like every BepInEx 5 mod. -->
+    <ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+    <!-- References come from a mod manager profile that has BepInExPack installed. Override with -p:RoR2Profile=... -->
+    <RoR2Profile Condition="'$(RoR2Profile)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\RiskOfRain2\profiles\Default</RoR2Profile>
+  </PropertyGroup>
+
+  <!-- Thunderstore AI disclosure: wiki.thunderstore.io/llms-and-ai-generated-files -->
+  <ItemGroup>
+    <AssemblyMetadata Include="AI_Assisted_Creation" Value="This assembly was created with the assistance of Generative AI: the code was written with Claude under the author's direction." />
+    <AssemblyMetadata Include="AI_Model_Vendor" Value="Anthropic (Claude)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="tools\**;dist\**" />
+    <None Remove="tools\**;dist\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx"><HintPath>$(RoR2Profile)\BepInEx\core\BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(RoR2Profile)\BepInEx\core\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Mono.Cecil"><HintPath>$(RoR2Profile)\BepInEx\core\Mono.Cecil.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="MonoMod.Utils"><HintPath>$(RoR2Profile)\BepInEx\core\MonoMod.Utils.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
