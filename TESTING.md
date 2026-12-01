@@ -2,6 +2,14 @@
 
 One section per run, newest first. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
+## 2026-12-01 evening: offline checks for 0.1.1 (no game)
+
+- **Tool:** `tools/check_shaman.ps1 -ProfileName "ItemConcepts Test"`, against game 1.5.1 and Shaman 1.2.0: 17 pass, 0 fail.
+- **#1:** Shaman has `ItemDisplays.PopulateDisplaysFromBody(string)` and `AddCustomLightningArm()`, `itemDisplayPrefabs` is a static `Dictionary<string, GameObject>`, and `PopulateDisplays` fills the list before it adds the arm. The game's `ItemDisplayRule` has `followerPrefabAddress`, and the catalog has the whole key `RoR2/Base/Lightning/DisplayLightningArmRight.prefab` (the fallback the patch loads).
+- **Patch:** every member it uses exists in this install, and no static field or static constructor uses a game or Unity type, so nothing loads the game's assemblies at preload.
+- **Shaman:** no missing game members other than `invisibilityCount` (#3). `AncientScepter` isn't installed in this profile; Shaman checks for it before use.
+- **Not proven:** that the address-only rules are why the arm is missing, and that Shaman's startup finishes. The next run's log answers both.
+
 ## 2026-12-01 5:33 PM: in game, 1.5.1, profile "ItemConcepts Test"
 
 - **Build:** 0.1.0, installed at 5:31 PM by `tools/install_on_close.ps1` right after the game closed: `RESULT ok`, all 4 hashes match (#4).
@@ -24,4 +32,4 @@ One section per run, newest first. Each run lists the build, the game version, t
 
 ## Next run
 
-After #1 is fixed: same profile, no CompatShield. Pass if the log shows `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'`, Shaman is selectable, the Acolytes summon, there are no errors from `SetupCharacterModel`, and one stage is cleared.
+0.1.1, same profile, no CompatShield. Pass if the log shows `Item displays from MageBody: N ... added M` with N above 0 and no `KeyNotFoundException`, `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'`, Shaman is selectable, the Acolytes summon, there are no errors from `SetupCharacterModel`, and one stage is cleared.

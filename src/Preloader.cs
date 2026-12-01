@@ -1,6 +1,6 @@
 // Shaman Unofficial Patch: a BepInEx 5 preloader patcher for Risk of Rain 2.
 // Lets the deprecated Shaman mod (StormRiders-Shaman 1.2.0) load on game 1.5.x. None of Shaman's code or files are
-// included: its types and methods are named here as strings, and the two changes are made in memory when its DLL loads.
+// included: its types and methods are named here as strings, and the three changes are made in memory when its DLL loads.
 // Nothing is written to disk. Remove this DLL to undo everything.
 // AI disclosure: written with Claude (Anthropic) under the author's direction. See README.md.
 
@@ -41,12 +41,12 @@ namespace ShamanUnofficialPatch
             try
             {
                 Log.LogInfo($"Shaman found (assembly {asm.GetName().Version})");
+                var h = new Harmony(HarmonyId);
                 if (CompatShieldHandlesShaman())
-                {
-                    Log.LogInfo("CompatShield's ShamanModelFix is on and makes the same two changes, so this patch stays off");
-                    return;
-                }
-                ShamanFix.Apply(new Harmony(HarmonyId), asm);
+                    Log.LogInfo("CompatShield's ShamanModelFix is on and makes the body rename and model setup changes, so this patch leaves those two to it");
+                else
+                    ShamanFix.Apply(h, asm);
+                DisplayFix.Apply(h, asm);   // CompatShield has no item display change, so this one always applies
             }
             catch (Exception e)
             {
