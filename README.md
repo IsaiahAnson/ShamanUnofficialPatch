@@ -4,7 +4,7 @@
 
 Lets the deprecated [Shaman](https://thunderstore.io/c/riskofrain2/p/StormRiders/Shaman/) mod (1.2.0) load again on Risk of Rain 2 1.5.x (Hallowed Concepts and later).
 
-**Status (2026-12-01):** with 0.1.1, Shaman loads on game 1.5.1 and is in character select ([#1](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/1), fixed by change 3). Playing it (Acolytes, a full stage) isn't tested yet. Test results are in [TESTING.md](TESTING.md).
+**Status (2026-12-01):** works on game 1.5.1 with 0.1.1, tested single player: Shaman is in character select, its Acolytes summon and fight, and two stages were cleared with no Shaman errors. Multiplayer isn't tested yet. Test results are in [TESTING.md](TESTING.md).
 
 You still need Shaman itself. This package depends on it and contains none of its code or files.
 

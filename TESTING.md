@@ -8,8 +8,9 @@ One section per run, newest first. Each run lists the build, the game version, t
 - **Patch log:** loaded (`Loaded 1 patcher method from [ShamanUnofficialPatch 0.1.1.0]`) and all three changes applied (lines 50-52). `Item displays from MageBody: 278 of the game's rules have only an address; added 256 display(s)` and `LunarExploderBody: 28 ... added 2` (lines 246-247), so the address-only rules were the cause of #1. `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'` (line 252).
 - **Shaman log:** no `KeyNotFoundException`; `Awake` ran to the end. The content list has `ShamanBody`, `ShamanAcolyteBody` and their masters (lines 375-378). Only warnings from Shaman: skins without `SkinDefParameters` and a display prefab without `ModelSkinController` (old-mod warnings, not errors).
 - **Other errors:** DebugToolkit's 1.5.1 `TypeLoadException` (`orig_RunCmd`, a known upstream break, not this patch).
-- **In game:** Shaman is in character select (checked by eye on this run). Acolytes and a stage clear not checked yet.
-- **Result:** pass for #1 (log and character select). The rename (#2) shows in the log; #2 and #3 stay open until the Acolytes summon and a stage is cleared.
+- **In game:** Shaman is in character select (checked by eye on this run; screenshot taken 6:19 PM shows Shaman selected with its Overview text). The screenshot isn't kept in this repo because it shows Shaman's art. Then a run as Shaman: Siphoned Forest (`snowyforest`) and `nest` cleared, `ironalluvium` reached, then a deliberate death to end the run. The Acolytes summoned, looked normal and fought as intended (checked by eye).
+- **Run log:** no errors from Shaman, its Acolytes or this patch, and no `SetupCharacterModel` or missing-field errors. The 72 `NullReferenceException`s in the run are all in the game's `EntityStates.DefectiveUnit.DenialProjectile.FireProjectile` (its muzzle model part isn't found); no Shaman frames, and the same error is in 11 earlier Default runs.
+- **Result:** pass for #1, #2 and #3.
 
 ## 2026-12-01 evening: offline checks for 0.1.1 (no game)
 
@@ -41,4 +42,4 @@ One section per run, newest first. Each run lists the build, the game version, t
 
 ## Next run
 
-0.1.1, same profile, no CompatShield, playing Shaman. Pass if the Acolytes summon, there are no errors from `SetupCharacterModel` or Shaman's skills, and one stage is cleared (closes #2 and #3).
+Not tested yet: multiplayer (every player needs the patch), Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
