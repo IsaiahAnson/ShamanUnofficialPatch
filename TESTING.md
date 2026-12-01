@@ -2,6 +2,15 @@
 
 One section per run, newest first. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
+## 2026-12-01 6:14 PM: in game, 1.5.1, profile "ItemConcepts Test"
+
+- **Build:** 0.1.1, installed at 6:11 PM by `tools/install_on_close.ps1` after the game closed: `RESULT ok`, hashes match.
+- **Patch log:** loaded (`Loaded 1 patcher method from [ShamanUnofficialPatch 0.1.1.0]`) and all three changes applied (lines 50-52). `Item displays from MageBody: 278 of the game's rules have only an address; added 256 display(s)` and `LunarExploderBody: 28 ... added 2` (lines 246-247), so the address-only rules were the cause of #1. `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'` (line 252).
+- **Shaman log:** no `KeyNotFoundException`; `Awake` ran to the end. The content list has `ShamanBody`, `ShamanAcolyteBody` and their masters (lines 375-378). Only warnings from Shaman: skins without `SkinDefParameters` and a display prefab without `ModelSkinController` (old-mod warnings, not errors).
+- **Other errors:** DebugToolkit's 1.5.1 `TypeLoadException` (`orig_RunCmd`, a known upstream break, not this patch).
+- **In game:** Shaman is in character select (checked by eye on this run). Acolytes and a stage clear not checked yet.
+- **Result:** pass for #1 (log and character select). The rename (#2) shows in the log; #2 and #3 stay open until the Acolytes summon and a stage is cleared.
+
 ## 2026-12-01 evening: offline checks for 0.1.1 (no game)
 
 - **Tool:** `tools/check_shaman.ps1 -ProfileName "ItemConcepts Test"`, against game 1.5.1 and Shaman 1.2.0: 17 pass, 0 fail.
@@ -32,4 +41,4 @@ One section per run, newest first. Each run lists the build, the game version, t
 
 ## Next run
 
-0.1.1, same profile, no CompatShield. Pass if the log shows `Item displays from MageBody: N ... added M` with N above 0 and no `KeyNotFoundException`, `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'`, Shaman is selectable, the Acolytes summon, there are no errors from `SetupCharacterModel`, and one stage is cleared.
+0.1.1, same profile, no CompatShield, playing Shaman. Pass if the Acolytes summon, there are no errors from `SetupCharacterModel` or Shaman's skills, and one stage is cleared (closes #2 and #3).
