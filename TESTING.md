@@ -42,4 +42,6 @@ One section per run, newest first. In-game runs are numbered rounds, matching th
 
 ## Next run
 
-Not tested yet: multiplayer (every player needs the patch), Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
+Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)). Both PCs import `dist/Shaman_Unofficial_Patch-0.1.1-test.zip` (built 2026-12-01 after #5, zip SHA-256 `a3d58ad7...`) into the same small profile: BepInExPack, Shaman 1.2.0 with its R2API, and the patch. That DLL differs from Round 2's only in the author and copyright properties #5 added; the code is the same and `tools/check_shaman.ps1` passes 17 of 17.
+
+Not tested yet: Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
