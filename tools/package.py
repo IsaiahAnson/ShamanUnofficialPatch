@@ -1,10 +1,11 @@
-"""Builds the Thunderstore zip: manifest.json, icon.png, README.md, CHANGELOG.md and patchers/ShamanUnofficialPatch.dll.
+"""Builds the Thunderstore zip: manifest.json, icon.png, README.md, CHANGELOG.md, LICENSE and patchers/ShamanUnofficialPatch.dll.
 A mod manager installs that DLL under BepInEx/patchers/<Team>-Shaman_Unofficial_Patch/.
 
 Run after `dotnet build -c Release`:
-    python -I tools/package.py          the upload zip (needs icon.png and a dated CHANGELOG entry)
+    python -I tools/package.py          the upload zip (needs icon.png, a website_url and a dated CHANGELOG entry)
     python -I tools/package.py --test   a local test zip (no icon needed) for a mod manager's "import local mod"
-Writes dist/<name>-<version>[-test].zip and stops on anything Thunderstore would reject."""
+Writes dist/<name>-<version>[-test].zip and its .sha256, and stops on anything Thunderstore would reject."""
+import hashlib
 import json
 import re
 import sys
@@ -14,6 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DLL = ROOT / "bin" / "Release" / "netstandard2.1" / "ShamanUnofficialPatch.dll"
 ICON = ROOT / "icon.png"
+LICENSE = ROOT / "LICENSE"
 test = "--test" in sys.argv[1:]
 
 
@@ -29,6 +31,8 @@ if not re.fullmatch(r"\d+\.\d+\.\d+", version):
     stop("version_number must look like 1.2.3")
 if len(manifest["description"]) > 250:
     stop(f"the description is {len(manifest['description'])} characters; the limit is 250")
+if not test and not manifest.get("website_url"):
+    stop("manifest.json has no website_url; the README sends bug reports there (make the repo public first)")
 
 changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
 if f"## {version} (" not in changelog:
@@ -36,6 +40,8 @@ if f"## {version} (" not in changelog:
 if not test and f"## {version} (unreleased)" in changelog:
     stop("CHANGELOG.md still says (unreleased); put the release date there first")
 
+if not LICENSE.exists():
+    stop("LICENSE is missing; every package must carry it")
 if not DLL.exists():
     stop("build first: dotnet build -c Release")
 sources = list((ROOT / "src").glob("*.cs")) + [ROOT / "ShamanUnofficialPatch.csproj"]
@@ -60,9 +66,14 @@ with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         z.write(ICON, "icon.png")
     z.write(ROOT / "README.md", "README.md")
     z.write(ROOT / "CHANGELOG.md", "CHANGELOG.md")
+    z.write(LICENSE, "LICENSE")
     z.write(DLL, "patchers/ShamanUnofficialPatch.dll")
 
 with zipfile.ZipFile(out) as z:
     print(out)
     for entry in z.infolist():
         print(f"  {entry.filename}  {entry.file_size} bytes")
+
+digest = hashlib.sha256(out.read_bytes()).hexdigest()
+out.with_name(out.name + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8")
+print(f"SHA-256 {digest}  (saved as {out.name}.sha256; put it in the CHANGELOG entry for this version)")
