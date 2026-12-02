@@ -1,8 +1,8 @@
 # Test log
 
-One section per run, newest first. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
+One section per run, newest first. In-game runs are numbered rounds, matching the `round-N` issue labels. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
-## 2026-12-01 6:14 PM: in game, 1.5.1, profile "ItemConcepts Test"
+## Round 2, 2026-12-01 6:14 PM: in game, 1.5.1, profile "ItemConcepts Test"
 
 - **Build:** 0.1.1, installed at 6:11 PM by `tools/install_on_close.ps1` after the game closed: `RESULT ok`, hashes match.
 - **Patch log:** loaded (`Loaded 1 patcher method from [ShamanUnofficialPatch 0.1.1.0]`) and all three changes applied (lines 50-52). `Item displays from MageBody: 278 of the game's rules have only an address; added 256 display(s)` and `LunarExploderBody: 28 ... added 2` (lines 246-247), so the address-only rules were the cause of #1. `Registered Shaman's 'AcolyteBody' as 'ShamanAcolyteBody'` (line 252).
@@ -20,7 +20,7 @@ One section per run, newest first. Each run lists the build, the game version, t
 - **Shaman:** no missing game members other than `invisibilityCount` (#3). `AncientScepter` isn't installed in this profile; Shaman checks for it before use.
 - **Not proven:** that the address-only rules are why the arm is missing, and that Shaman's startup finishes. The next run's log answers both.
 
-## 2026-12-01 5:33 PM: in game, 1.5.1, profile "ItemConcepts Test"
+## Round 1, 2026-12-01 5:33 PM: in game, 1.5.1, profile "ItemConcepts Test"
 
 - **Build:** 0.1.0, installed at 5:31 PM by `tools/install_on_close.ps1` right after the game closed: `RESULT ok`, all 4 hashes match (#4).
 - **Mods:** BepInExPack 5.4.2122, R2API 5.0.5 and its modules, SeekersPatcher 1.4.4, Shaman 1.2.0, this patch, plus the profile's other mods. No CompatShield, so the patch ran on its own.
