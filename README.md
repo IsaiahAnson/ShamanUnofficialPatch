@@ -24,7 +24,8 @@ That's all: no balance or skill changes, and no item displays beyond the ones Sh
 
 - It doesn't include, copy or redistribute any of Shaman's code, art or files.
 - It doesn't change any file on disk.
-- It doesn't touch other mods.
+- It doesn't touch any mod other than Shaman.
+- It makes no network requests and collects no data.
 
 ## Install
 
@@ -52,9 +53,11 @@ A line with "not changed" or "not applied" means your Shaman or game isn't the v
 
 Report them to me through this package's website link, **not to Shaman's author**. Shaman's own code isn't at fault for problems this patch causes.
 
+It's free and as is (see the license). Apart from the two promises under Permission and takedown, I make no promise of fixes, updates or support for other game or Shaman versions.
+
 ## Permission and takedown
 
-Shaman has no license, so I asked Mantibro before publishing ([#21](https://github.com/Mantibro/ShamanMod/issues/21), [#22](https://github.com/Mantibro/ShamanMod/issues/22)). If Mantibro or the StormRiders team asks me to take this down, I will. If Shaman gets an official update, I'll deprecate this.
+Shaman has no license, so all rights to it stay with Mantibro and the StormRiders team. [#21](https://github.com/Mantibro/ShamanMod/issues/21) reports the break. On 2026-11-30 I asked Mantibro in [#22](https://github.com/Mantibro/ShamanMod/issues/22) whether a fix package like this one is OK; there's no reply as of 2026-12-01. If Mantibro or the StormRiders team asks me to take this down, I will. If Shaman gets an official update, I'll deprecate this.
 
 ## Credits
 
@@ -63,3 +66,5 @@ Shaman has no license, so I asked Mantibro before publishing ([#21](https://gith
 
 ## License
 
+
+Not affiliated with, endorsed by or sponsored by Gearbox, Take-Two or Hopoo Games. Risk of Rain 2 and Shaman belong to their owners.
