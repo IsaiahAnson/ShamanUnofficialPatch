@@ -53,7 +53,7 @@ A line with "not changed" or "not applied" means your Shaman or game isn't the v
 
 Report them to me through this package's website link, **not to Shaman's author**. Shaman's own code isn't at fault for problems this patch causes.
 
-It's free and as is (see the license). Apart from the two promises under Permission and takedown, I make no promise of fixes, updates or support for other game or Shaman versions.
+It's free to play and comes as is, without warranty (see the license). Apart from the two promises under Permission and takedown, I make no promise of fixes, updates or support for other game or Shaman versions.
 
 ## Permission and takedown
 
@@ -66,5 +66,8 @@ Shaman has no license, so all rights to it stay with Mantibro and the StormRider
 
 ## License
 
+Copyright (c) 2026 Isaiah Anson (Mentalize). All rights reserved. You can install it and play with it, and a modpack can list it as a dependency. Anything else, such as copying, changing, reuploading or bundling its files, needs my written OK. The LICENSE file is in the package and the repo. It covers only this patch; Shaman isn't included and isn't covered by it.
+
+Want to contribute? Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 Not affiliated with, endorsed by or sponsored by Gearbox, Take-Two or Hopoo Games. Risk of Rain 2 and Shaman belong to their owners.

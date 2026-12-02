@@ -76,4 +76,4 @@ with zipfile.ZipFile(out) as z:
 
 digest = hashlib.sha256(out.read_bytes()).hexdigest()
 out.with_name(out.name + ".sha256").write_text(f"{digest}  {out.name}\n", encoding="utf-8")
-print(f"SHA-256 {digest}  (saved as {out.name}.sha256; put it in the CHANGELOG entry for this version)")
+print(f"SHA-256 {digest}  (saved as {out.name}.sha256; put it in the signed tag's message and the GitHub release, not in a file inside the zip)")

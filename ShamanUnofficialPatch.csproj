@@ -10,7 +10,7 @@
     <Description>Unofficial patch that lets the Shaman mod (StormRiders) load on Risk of Rain 2 1.5.x. Contains none of Shaman's code or files.</Description>
     <Authors>Isaiah Anson (Mentalize)</Authors>
     <Company>Isaiah Anson (Mentalize)</Company>
-    <Copyright>Copyright (c) 2026 Isaiah Anson (Mentalize)</Copyright>
+    <Copyright>Copyright (c) 2026 Isaiah Anson (Mentalize). All rights reserved.</Copyright>
     <GenerateDocumentationFile>false</GenerateDocumentationFile>
     <!-- Keep local folder paths out of the DLL and PDB. -->
     <Deterministic>true</Deterministic>
