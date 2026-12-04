@@ -10,13 +10,14 @@ Lets the deprecated Shaman mod (1.2.0) load again on Risk of Rain 2 1.5.x (Hallo
 
 ## What it changes
 
-Three things, all in memory while the game loads:
+Four things, all in memory:
 
 | | On game 1.5.x | What this patch does |
 |---|---|---|
 | 1 | The game added its own `AcolyteBody`. Shaman's summon body has the same name, so loading stalls at 99%. | Registers Shaman's summon body as `ShamanAcolyteBody` instead. |
 | 2 | `CharacterModel.invisibilityCount` became a property. Shaman's model setup still writes the old field. | Rebuilds that one Shaman method in memory, from your installed copy, so it sets the value through the new property. |
 | 3 | Some of the game's item displays now point to their model by address only. Shaman doesn't find those, and its startup stops at the Royal Capacitor arm. | Adds the missing displays to Shaman's list. If the arm still can't be found, skips only that one display, with a warning. |
+| 4 | Shaman's second skin shows up with its arms and robe pulled apart. I don't know whether a game update caused it. | Matches the bones to that skin's model, which fixed it in testing. Switching back to the first skin restores the original bones. |
 
 That's all: no balance or skill changes, and no item displays beyond the ones Shaman already had.
 
@@ -42,7 +43,7 @@ That's all: no balance or skill changes, and no item displays beyond the ones Sh
 
 Report them on [this patch's GitHub issues page](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues), **not to Shaman's author**. Say your game version and attach `BepInEx\LogOutput.log`.
 
-In the log, look for `[Shaman Unofficial Patch]`. When it works, you'll see `Body rename ready`, `Model setup changed` and `Item displays ready`. A line with "not changed" or "not applied" means your Shaman or game isn't the version this patch expects, and it left that part alone.
+In the log, look for `[Shaman Unofficial Patch]`. When it works, you'll see `Body rename ready`, `Model setup changed`, `Item displays ready` and `Second skin ready`. A line with "not changed" or "not applied" means your Shaman or game isn't the version this patch expects, and it left that part alone.
 
 It's free and comes as is, without warranty. I can't promise fixes or support for other game or Shaman versions.
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2 (2026-12-04)
+
+- Fixed Shaman's second (mastery) skin showing up with its arms and robe pulled apart, in character select and in runs ([#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7)). I don't know whether a game update caused it.
+- Tested in single player on 1.5.1. Not tested in multiplayer yet ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)).
+
 ## 0.1.1 (2026-12-04)
 
 First public release, for Shaman 1.2.0 on game 1.5.x.

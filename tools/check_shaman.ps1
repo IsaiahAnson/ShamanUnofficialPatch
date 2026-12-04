@@ -116,6 +116,10 @@ $whole = @(Named $displays "PopulateDisplays")
 $order = if ($whole.Count -eq 1) { @(Calls $whole[0] "PopulateDisplaysFromBody") } else { @() }
 $armAt = if ($whole.Count -eq 1) { @(Calls $whole[0] "AddCustomLightningArm") } else { @() }
 Check ($order.Count -ge 1 -and $armAt.Count -eq 1 -and ($order | Measure-Object -Maximum).Maximum -lt $armAt[0]) "Shaman: PopulateDisplays fills the list before it adds the custom arm (change 3, #1)"
+$secondMesh = (FieldOf ($pm.GetType("ShamanUnofficialPatch.SkinBones")) "SecondSkinMesh").Constant
+$skins = @(Named ($sm.GetType("ShamanMod.Modules.Survivors.ShamanSurvivor")) "InitializeSkins")
+$skinNames = @(); if ($skins.Count -eq 1) { foreach ($ins in $skins[0].Body.Instructions) { if ($ins.OpCode.Name -eq 'ldstr') { $skinNames += [string]$ins.Operand } } }
+Check ($secondMesh -and $skinNames -contains $secondMesh) "Shaman: its second skin uses the mesh '$secondMesh' (change 4, #7)"
 
 # --- Shaman's own references into other assemblies ---
 $bad = @{}
@@ -156,6 +160,16 @@ $keys = [Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($keyData))
 # Each key is stored as a type byte (0 = text), a 4-byte length and the text, so match the whole entry, not a substring.
 $entry = if ($armConst) { [string][char]0 + [char]([string]$armConst).Length + [string][char]0 * 3 + [string]$armConst }
 Check ($entry -and $keys.Contains($entry)) "Game: Addressables key '$armConst' exists as a whole key (change 3 fallback, #1)"
+
+$skinDef = $ror2.GetType("RoR2.SkinDef")
+$apply = @(Named $skinDef "ApplyAsync" | Where-Object { $_.ReturnType.FullName -eq 'System.Collections.IEnumerator' -and $_.Parameters.Count -ge 1 -and
+    $_.Parameters[0].ParameterType.FullName -eq 'UnityEngine.GameObject' -and $_.Parameters[0].Name -eq 'modelObject' })
+Check ($apply.Count -eq 1) "Game: one SkinDef.ApplyAsync(GameObject modelObject, ...), which every skin change goes through (change 4, #7)"
+Check (@(Named $skinDef ".cctor").Count -eq 0) "Game: SkinDef has no static constructor, so changing it while mods load is safe (change 4, #7)"
+$skinFix = $pm.GetType("ShamanUnofficialPatch.SkinFix")
+$wired = @(Named ($pm.GetType("ShamanUnofficialPatch.Preloader")) "OnAssemblyLoad" | ForEach-Object { $_.Body.Instructions } |
+    Where-Object { $_.Operand -is [Mono.Cecil.MethodReference] -and $_.Operand.DeclaringType.Name -eq 'SkinFix' -and $_.Operand.Name -eq 'Apply' })
+Check ($skinFix -and $wired.Count -eq 1) "Patch: the second skin change is switched on when Shaman loads (change 4, #7)"
 
 ""
 "$($script:passes) passed, $($script:fails) failed"

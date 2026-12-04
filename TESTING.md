@@ -2,6 +2,28 @@
 
 One section per run, newest first. In-game runs are numbered rounds, matching the `round-N` issue labels. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
+## 2026-12-04, about 9:10 AM: in game, 1.5.1, profile "Shaman Unofficial Patch Test" (0.1.2)
+
+- **Build:** 0.1.2, installed at 9:04 AM by `tools/install_on_close.ps1` after the game closed: `RESULT ok`, hashes match.
+- **Patch log:** all four changes applied (lines 50-53), then `Second skin: using 47 of the body's 57 bones (its mesh has 47)` (line 463). No errors from Shaman or this patch.
+- **In game:** the second skin looks right in character select and in a run (checked by eye; before and after pictures are in [#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7)).
+- **Not checked on its own:** switching back and forth between the two skins.
+- **Result:** pass for [#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7).
+
+## 2026-12-04: offline checks for 0.1.2 (no game)
+
+- **[#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7):** `tools/check_skin.py` reads the installed Shaman's models: leaving out the ten bones the patch names gives exactly the 47 the second skin needs, in its order, on both the in-game and the lobby model.
+- **Logic:** `dotnet run --project tools/skin_test`: 16 pass, 0 fail. It failed 6 of 16 before the fix was written.
+- **Targets:** `tools/check_shaman.ps1 -ProfileName "Shaman Unofficial Patch Test"`, against game 1.5.1 and Shaman 1.2.0: 21 pass, 0 fail.
+- **Not proven:** how the skin looks in game. The next run answers that.
+
+## 2026-12-04 8:46 AM: in game, 1.5.1, profile "Shaman Unofficial Patch Test" (published 0.1.1)
+
+- **Build:** 0.1.1 from Thunderstore, installed by the mod manager. The profile has only Shaman, this patch and their dependencies, so this is the clean-profile test. No CompatShield.
+- **Patch log:** all three changes applied, and `AcolyteBody` was registered as `ShamanAcolyteBody`. No errors from Shaman or this patch in the log as of 8:49 AM.
+- **In game:** Shaman is in character select and playable. The second (mastery) skin comes apart in the lobby and in a run ([#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7)); no problem was reported with the default skin.
+- **Result:** pass for 0.1.1's changes on a clean profile. One new bug found.
+
 ## 2026-12-04: releasing 0.1.1 without Round 3 (multiplayer judged, not tested)
 
 - **Not done:** the 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)). No multiplayer session has run this patch.
@@ -51,4 +73,4 @@ One section per run, newest first. In-game runs are numbered rounds, matching th
 
 Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.1 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
 
-Not tested yet: multiplayer with this patch, a clean profile, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
+Not tested yet: multiplayer with this patch, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
