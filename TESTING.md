@@ -2,6 +2,14 @@
 
 One section per run, newest first. In-game runs are numbered rounds, matching the `round-N` issue labels. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
+## 2026-12-04, 10:26 AM: player report, 2 players (not one of our runs)
+
+- **Who:** doxenthebird, [hosting and playing Shaman](https://github.com/Mantibro/ShamanMod/issues/22#issuecomment-7416641344), with one friend.
+- **Reported:** [a whole run with no bugs](https://github.com/Mantibro/ShamanMod/issues/22#issuecomment-7415853498), apart from the mastery skin ([#7](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/7)).
+- **Build:** not given. Probably 0.1.1, because 0.1.2 fixes that skin.
+- **Not covered:** the joining player as Shaman, and the logs from either PC.
+- **Result:** partly covers [#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6), which stays open.
+
 ## 2026-12-04, about 9:10 AM: in game, 1.5.1, profile "Shaman Unofficial Patch Test" (0.1.2)
 
 - **Build:** 0.1.2, installed at 9:04 AM by `tools/install_on_close.ps1` after the game closed: `RESULT ok`, hashes match.
@@ -71,6 +79,6 @@ One section per run, newest first. In-game runs are numbered rounds, matching th
 
 ## Next run
 
-Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.2 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
+Round 3: a 2-player run with both logs checked ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.2 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
 
-Not tested yet: multiplayer with this patch, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
+Not tested yet: a joining player as Shaman, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
