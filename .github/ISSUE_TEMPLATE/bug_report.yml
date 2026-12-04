@@ -1,0 +1,36 @@
+name: Bug report
+description: Something went wrong with the Shaman Unofficial Patch
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Please report problems here, not to Shaman's author.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game version
+      placeholder: "1.5.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: players
+    attributes:
+      label: Single player or multiplayer?
+      options:
+        - Single player
+        - Multiplayer, I was hosting
+        - Multiplayer, I joined
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log file
+      description: Drag in BepInEx/LogOutput.log from your profile folder. It can include your Windows user name, so check it first if that matters to you.

@@ -2,6 +2,13 @@
 
 One section per run, newest first. In-game runs are numbered rounds, matching the `round-N` issue labels. Each run lists the build, the game version, the profile, what the log showed and what was seen in game. Issues link back here.
 
+## 2026-12-04: releasing 0.1.1 without Round 3 (multiplayer judged, not tested)
+
+- **Not done:** the 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)). No multiplayer session has run this patch.
+- **What we have:** logs from 2026-10-19 on game 1.5.0, with changes 1 and 2 running inside CompatShield. Lobbies of 2 and 3 players loaded with Shaman installed, and in two 3-player sessions Shaman's Acolyte bodies were spawned in the world.
+- **What that doesn't show:** that someone was playing Shaman in those sessions, or anything about change 3 (item displays), which came later.
+- **Judgment:** multiplayer should work, because every PC makes the same changes while loading. The README says it's untested, and #6 stays open.
+
 ## Round 2, 2026-12-01 6:14 PM: in game, 1.5.1, profile "ItemConcepts Test"
 
 - **Build:** 0.1.1, installed at 6:11 PM by `tools/install_on_close.ps1` after the game closed: `RESULT ok`, hashes match.
@@ -42,6 +49,6 @@ One section per run, newest first. In-game runs are numbered rounds, matching th
 
 ## Next run
 
-Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)). Both PCs import `dist/Shaman_Unofficial_Patch-0.1.1-test.zip` (rebuilt 2026-12-01 at 6b9ee27, after the license change, zip SHA-256 `c9cf7fc40f1e9da5c02e54b5b94e03e4c2127f1f5190db87d95590bf951d0a5d`) into the same small profile: BepInExPack, Shaman 1.2.0 with its R2API, and the patch, with no CompatShield, so this run also counts as the clean-profile test. The zip now carries icon.png and the all-rights-reserved LICENSE. Its DLL differs from Round 2's only in the author and copyright properties ("All rights reserved"); the code is the same and `tools/check_shaman.ps1` passes 17 of 17. Both players need this exact zip: check its SHA-256 before importing.
+Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.1 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
 
-Not tested yet: Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
+Not tested yet: multiplayer with this patch, a clean profile, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
