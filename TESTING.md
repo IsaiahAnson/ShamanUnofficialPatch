@@ -71,6 +71,6 @@ One section per run, newest first. In-game runs are numbered rounds, matching th
 
 ## Next run
 
-Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.1 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
+Round 3: the first 2-player run ([#6](https://github.com/IsaiahAnson/ShamanUnofficialPatch/issues/6)), with the published 0.1.2 package on both PCs and no CompatShield, so it also counts as the clean-profile test.
 
 Not tested yet: multiplayer with this patch, Ritual of Distorted Fusion, and running alongside CompatShield's ShamanModelFix. After any game or Shaman update, run `tools/check_shaman.ps1` first.
