@@ -14,6 +14,11 @@
   <img alt="Patches" src="https://img.shields.io/badge/Patches-In--Memory%20Only-10b981?style=flat-square" />
   <a href="https://thunderstore.io/c/riskofrain2/p/Mentalize/Shaman_Unofficial_Patch/"><img alt="Thunderstore" src="https://img.shields.io/thunderstore/v/Mentalize/Shaman_Unofficial_Patch?style=flat-square&label=Thunderstore&color=0f766e" /></a>
   <a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch/blob/main/LICENSE"><img alt="License" src="https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-d97706?style=flat-square" /></a>
+  <br />
+  <img alt=".NET" src="https://img.shields.io/badge/.NET-%235C2D91.svg?style=flat-square&logo=.net&logoColor=white" />
+  <img alt="Unity" src="https://img.shields.io/badge/unity-%23000000.svg?style=flat-square&logo=unity&logoColor=white" />
+  <img alt="Steam" src="https://img.shields.io/badge/steam-%23000000.svg?style=flat-square&logo=steam&logoColor=white" />
+  <a href="https://github.com/IsaiahAnson/ShamanUnofficialPatch"><img alt="GitHub" src="https://img.shields.io/badge/github-%23121011.svg?style=flat-square&logo=github&logoColor=white" /></a>
 </p>
 
 ---
@@ -128,5 +133,7 @@ The license covers only this patch. Shaman isn't included and isn't covered by i
 
 - **Original Mod:** Mantibro and the StormRiders team, for Shaman.
 - **AI Assistance:** This patch's code was written with AI assistance (Claude, by Anthropic).
+
+<img alt="Claude" src="https://img.shields.io/badge/claude-%23D97757.svg?style=flat-square&logo=claude&logoColor=white" />
 
 Not affiliated with, endorsed by, or sponsored by Gearbox, Take-Two, or Hopoo Games. Risk of Rain 2 and Shaman belong to their owners.
